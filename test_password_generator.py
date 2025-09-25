@@ -1,15 +1,12 @@
-import math
-
 import pytest
 import password_generator
 
 base_length = 16
 
+
 # -------------------------------
 # Charset + length tests
 # -------------------------------
-
-
 @pytest.mark.parametrize(
     "mode,expected_length,expected_allowed_chars,expected_disallowed_chars",
     [
@@ -37,11 +34,10 @@ def test_pick_charset_and_length_modes(mode: str, expected_length: int, expected
     for ch in expected_disallowed_chars:
         assert ch not in charset
 
+
 # -------------------------------
 # Entropy calculation test
 # -------------------------------
-
-
 def test_check_entropy_result():  # Validate entropy calculation
     charset = f"{password_generator.upper_chars}{password_generator.lower_chars}{password_generator.digit_chars}{password_generator.special_chars}{password_generator.ambiguous_chars}"
     password = "+69;]r"
@@ -49,11 +45,10 @@ def test_check_entropy_result():  # Validate entropy calculation
         len(password), len(set(charset)))
     assert round(entropy, 2) == 38.85
 
+
 # -------------------------------
 # Run function tests (password generation)
 # -------------------------------
-
-
 @pytest.mark.parametrize(
     "cli_args,expected_length,expected_allowed_chars,expected_disallowed_chars",
     [
@@ -106,11 +101,10 @@ def test_run_passwords(cli_args: list[str], expected_length: int, expected_allow
     assert all(ch in expected_allowed_chars for ch in password)
     assert all(ch not in expected_disallowed_chars for ch in password)
 
+
 # -------------------------------
 # Run function error tests
 # -------------------------------
-
-
 @pytest.mark.parametrize(
     "cli_args,error_message",
     [

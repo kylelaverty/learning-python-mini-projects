@@ -35,3 +35,9 @@ pip install pytest
 ```bash
 pytest -v
 ```
+
+## Install dependencies for URL Shortener
+
+```bash
+pip install validators
+```
